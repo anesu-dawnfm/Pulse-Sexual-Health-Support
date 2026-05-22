@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-white font-sans antialiased overflow-x-hidden selection:bg-white selection:text-black;
+    background-color: #050505;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(15, 15, 16, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(30, 30, 33, 0.8);
+  }
+  
+  .glass-panel-hover {
+    @apply transition-all duration-300;
+  }
+  
+  .glass-panel-hover:hover {
+    background: rgba(22, 22, 24, 0.85);
+    border-color: rgba(43, 43, 48, 0.9);
+    transform: translateY(-2px);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+  }
+
+  .text-glow-accent {
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+  }
+  
+  /* Hide scrollbars for sliders but allow scrolling */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1E1E21;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2B2B30;
+  }
+}
+
+/* Base custom classes */
+.border-gradient-glow {
+  position: relative;
+}
+
+.border-gradient-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
